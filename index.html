@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Para mi Chulita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CONFIGURABLE COLORS - Cambia los colores aquí
+           ============================================ */
+        :root {
+            --heart-pink-1: #E91E63;
+            --heart-pink-2: #EC407A;
+            --heart-pink-3: #F06292;
+            --heart-pink-4: #F48FB1;
+            --heart-purple-1: #9C27B0;
+            --heart-purple-2: #AB47BC;
+            --heart-purple-3: #BA68C8;
+            --heart-purple-4: #CE93D8;
+            --heart-dark-pink: #C2185B;
+            --heart-dark-purple: #7B1FA2;
+            --bg-color: #F5F0E8;
+            --bg-warm: #EDE7D9;
+            --text-color: #4A3728;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: var(--bg-color);
+            background-image:
+                radial-gradient(ellipse at 15% 25%, rgba(156,39,176,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 15%, rgba(233,30,99,0.05) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 85%, rgba(186,104,200,0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 75% 60%, rgba(240,98,146,0.04) 0%, transparent 40%),
+                radial-gradient(ellipse at 20% 70%, rgba(139,90,43,0.04) 0%, transparent 50%);
+            font-family: 'Lora', Georgia, 'Times New Roman', serif;
+            color: var(--text-color);
+            -webkit-user-select: none;
+            user-select: none;
+            position: relative;
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+
+        /* ============== VIGNETTE OVERLAY ============== */
+        #vignette {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(ellipse at center, transparent 55%, rgba(93,64,55,0.08) 100%);
+        }
+
+        /* ============== DECORATIVE DOTS PATTERN ============== */
+        #dot-pattern {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+            background-image: radial-gradient(circle, #9C27B0 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* ============== COUNTER ============== */
+        #counter-section {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 10;
+            text-align: center;
+            padding: 18px 10px 14px;
+            background: linear-gradient(to bottom, var(--bg-color) 50%, rgba(245,240,232,0) 100%);
+        }
+
+        #counter-title {
+            font-family: 'Great Vibes', cursive, Georgia, serif;
+            font-size: 1.35em;
+            color: var(--heart-purple-1);
+            opacity: 1;
+            -webkit-transition: opacity 1s ease;
+            transition: opacity 1s ease;
+            margin-bottom: 8px;
+        }
+        body.js-ready #counter-title { opacity: 0; }
+        body.js-ready #counter-title.visible { opacity: 1; }
+
+        #counter-display {
+            display: -webkit-flex;
+            display: flex;
+            -webkit-justify-content: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            opacity: 1;
+            -webkit-transition: opacity 1s ease;
+            transition: opacity 1s ease;
+        }
+        body.js-ready #counter-display { opacity: 0; }
+        body.js-ready #counter-display.visible { opacity: 1; }
+
+        .counter-unit {
+            background: rgba(255,255,255,0.75);
+            border-radius: 12px;
+            padding: 6px 10px;
+            min-width: 65px;
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 12px rgba(156,39,176,0.08);
+            border: 1px solid rgba(156,39,176,0.08);
+        }
+
+        .counter-value {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--heart-dark-purple);
+            display: block;
+            font-variant-numeric: tabular-nums;
+            -webkit-font-feature-settings: "tnum";
+            font-feature-settings: "tnum";
+        }
+
+        .counter-label {
+            font-size: 0.6em;
+            color: #8D6E63;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ============== TREE AREA ============== */
+        #tree-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            overflow: visible;
+            -webkit-transform-origin: 50% 92%;
+            transform-origin: 50% 92%;
+            -webkit-transform: scale(1);
+            transform: scale(1);
+        }
+        body.js-ready #tree-container {
+            -webkit-transform: scale(0.08);
+            transform: scale(0.08);
+        }
+
+        #tree-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+
+        #tree-container.wind-active {
+            -webkit-animation: treeWind 8s ease-in-out infinite alternate;
+            animation: treeWind 8s ease-in-out infinite alternate;
+        }
+
+        @-webkit-keyframes treeWind {
+            0%   { -webkit-transform: scale(1) rotate(0deg); }
+            40%  { -webkit-transform: scale(1) rotate(0.3deg); }
+            70%  { -webkit-transform: scale(1) rotate(-0.2deg); }
+            100% { -webkit-transform: scale(1) rotate(0.15deg); }
+        }
+        @keyframes treeWind {
+            0%   { transform: scale(1) rotate(0deg); }
+            40%  { transform: scale(1) rotate(0.3deg); }
+            70%  { transform: scale(1) rotate(-0.2deg); }
+            100% { transform: scale(1) rotate(0.15deg); }
+        }
+
+        /* ============== TREE HEARTS ============== */
+        .tree-heart {
+            position: absolute;
+            cursor: pointer;
+            opacity: 0;
+            -webkit-transform: scale(0);
+            transform: scale(0);
+            -webkit-transition: opacity 0.7s ease, -webkit-transform 0.7s cubic-bezier(0.175,0.885,0.32,1.275);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.175,0.885,0.32,1.275);
+            z-index: 5;
+            -webkit-tap-highlight-color: transparent;
+            padding: 6px;
+            margin: -6px;
+        }
+
+        .tree-heart.visible {
+            opacity: 1;
+            -webkit-transform: scale(1);
+            transform: scale(1);
+        }
+
+        /* Fallback: if JS added hearts but never toggled visible */
+        .tree-heart.no-js-visible {
+            opacity: 1;
+            -webkit-transform: scale(1);
+            transform: scale(1);
+        }
+
+        .tree-heart.wind {
+            -webkit-animation-name: windSway;
+            animation-name: windSway;
+            -webkit-animation-timing-function: ease-in-out;
+            animation-timing-function: ease-in-out;
+            -webkit-animation-iteration-count: infinite;
+            animation-iteration-count: infinite;
+            -webkit-animation-direction: alternate;
+            animation-direction: alternate;
+            -webkit-animation-fill-mode: both;
+            animation-fill-mode: both;
+        }
+
+        .tree-heart svg {
+            display: block;
+            -webkit-filter: drop-shadow(0 2px 5px rgba(0,0,0,0.18));
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.18));
+            -webkit-transition: -webkit-transform 0.15s ease;
+            transition: transform 0.15s ease;
+        }
+        .tree-heart:active svg {
+            -webkit-transform: scale(1.3);
+            transform: scale(1.3);
+        }
+
+        @-webkit-keyframes windSway {
+            0%   { -webkit-transform: scale(1) rotate(0deg) translateX(0); }
+            20%  { -webkit-transform: scale(1.04) rotate(5deg) translateX(3px); }
+            50%  { -webkit-transform: scale(0.96) rotate(-4deg) translateX(-3px); }
+            80%  { -webkit-transform: scale(1.03) rotate(4deg) translateX(4px); }
+            100% { -webkit-transform: scale(1) rotate(-5deg) translateX(-2px); }
+        }
+        @keyframes windSway {
+            0%   { transform: scale(1) rotate(0deg) translateX(0); }
+            20%  { transform: scale(1.04) rotate(5deg) translateX(3px); }
+            50%  { transform: scale(0.96) rotate(-4deg) translateX(-3px); }
+            80%  { transform: scale(1.03) rotate(4deg) translateX(4px); }
+            100% { transform: scale(1) rotate(-5deg) translateX(-2px); }
+        }
+
+        /* ============== BACKGROUND FLOATING HEARTS ============== */
+        .bg-heart {
+            position: fixed;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            -webkit-animation: floatUp linear infinite;
+            animation: floatUp linear infinite;
+        }
+
+        @-webkit-keyframes floatUp {
+            0%   { -webkit-transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+            8%   { opacity: 0.1; }
+            50%  { -webkit-transform: translateY(50vh) translateX(20px) rotate(180deg); opacity: 0.1; }
+            92%  { opacity: 0.1; }
+            100% { -webkit-transform: translateY(-60px) translateX(-10px) rotate(360deg); opacity: 0; }
+        }
+        @keyframes floatUp {
+            0%   { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+            8%   { opacity: 0.1; }
+            50%  { transform: translateY(50vh) translateX(20px) rotate(180deg); opacity: 0.1; }
+            92%  { opacity: 0.1; }
+            100% { transform: translateY(-60px) translateX(-10px) rotate(360deg); opacity: 0; }
+        }
+
+        /* ============== SPARKLES ============== */
+        .sparkle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            -webkit-animation: sparkleAnim ease-in-out infinite;
+            animation: sparkleAnim ease-in-out infinite;
+        }
+
+        @-webkit-keyframes sparkleAnim {
+            0%, 100% { opacity: 0; -webkit-transform: scale(0); }
+            50%      { opacity: 1; -webkit-transform: scale(1); }
+        }
+        @keyframes sparkleAnim {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50%      { opacity: 1; transform: scale(1); }
+        }
+
+        /* ============== FALLING PETALS ============== */
+        .petal {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            -webkit-animation: petalDrift linear infinite;
+            animation: petalDrift linear infinite;
+        }
+
+        @-webkit-keyframes petalDrift {
+            0%   { -webkit-transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+            5%   { opacity: 0.25; }
+            50%  { -webkit-transform: translateY(50vh) translateX(40px) rotate(180deg); opacity: 0.2; }
+            95%  { opacity: 0.15; }
+            100% { -webkit-transform: translateY(105vh) translateX(-20px) rotate(400deg); opacity: 0; }
+        }
+        @keyframes petalDrift {
+            0%   { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+            5%   { opacity: 0.25; }
+            50%  { transform: translateY(50vh) translateX(40px) rotate(180deg); opacity: 0.2; }
+            95%  { opacity: 0.15; }
+            100% { transform: translateY(105vh) translateX(-20px) rotate(400deg); opacity: 0; }
+        }
+
+        /* ============== ENVELOPE BUTTON ============== */
+        #envelope-btn {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            -webkit-transform: translateX(-50%);
+            transform: translateX(-50%);
+            z-index: 20;
+            background: linear-gradient(135deg, var(--heart-purple-1), var(--heart-pink-1));
+            color: #fff;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 50px;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 0.95em;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(156,39,176,0.45);
+            opacity: 1;
+            -webkit-animation: btnPulse 2.5s ease-in-out infinite;
+            animation: btnPulse 2.5s ease-in-out infinite;
+            -webkit-transition: opacity 0.8s ease;
+            transition: opacity 0.8s ease;
+            -webkit-tap-highlight-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        body.js-ready #envelope-btn {
+            opacity: 0;
+            -webkit-animation: none;
+            animation: none;
+        }
+
+        body.js-ready #envelope-btn.visible {
+            opacity: 1;
+            -webkit-animation: btnPulse 2.5s ease-in-out infinite;
+            animation: btnPulse 2.5s ease-in-out infinite;
+        }
+
+        @-webkit-keyframes btnPulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(156,39,176,0.4); }
+            50%      { box-shadow: 0 4px 35px rgba(156,39,176,0.75), 0 0 50px rgba(233,30,99,0.25); }
+        }
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(156,39,176,0.4); }
+            50%      { box-shadow: 0 4px 35px rgba(156,39,176,0.75), 0 0 50px rgba(233,30,99,0.25); }
+        }
+
+        #envelope-btn:active {
+            -webkit-transform: translateX(-50%) scale(0.94);
+            transform: translateX(-50%) scale(0.94);
+        }
+
+        /* ============== OVERLAYS ============== */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(30,20,15,0.65);
+            z-index: 100;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-align-items: center;
+            align-items: center;
+            -webkit-justify-content: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            -webkit-transition: opacity 0.5s ease, visibility 0.5s ease;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+        }
+        .overlay.active { opacity: 1; visibility: visible; }
+
+        /* ============== PHRASE HEART ============== */
+        #phrase-heart-wrap {
+            position: relative;
+            width: 260px;
+            height: 240px;
+            -webkit-transform: scale(0) rotateY(90deg);
+            transform: scale(0) rotateY(90deg);
+            -webkit-transition: -webkit-transform 0.8s cubic-bezier(0.175,0.885,0.32,1.275);
+            transition: transform 0.8s cubic-bezier(0.175,0.885,0.32,1.275);
+        }
+        #phrase-overlay.active #phrase-heart-wrap {
+            -webkit-transform: scale(1) rotateY(0deg);
+            transform: scale(1) rotateY(0deg);
+        }
+
+        #phrase-heart-wrap svg {
+            width: 100%; height: 100%;
+            -webkit-filter: drop-shadow(0 10px 35px rgba(156,39,176,0.45));
+            filter: drop-shadow(0 10px 35px rgba(156,39,176,0.45));
+        }
+
+        #phrase-text {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            -webkit-transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            font-family: 'Great Vibes', cursive, Georgia, serif;
+            font-size: 1.35em;
+            width: 65%;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+            opacity: 0;
+            -webkit-transition: opacity 0.6s ease 0.5s;
+            transition: opacity 0.6s ease 0.5s;
+        }
+        #phrase-overlay.active #phrase-text { opacity: 1; }
+
+        .overlay-tap-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            -webkit-transform: translateX(-50%);
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.75em;
+        }
+
+        /* ============== ENVELOPE OVERLAY ============== */
+        #envelope-overlay {
+            -webkit-perspective: 800px;
+            perspective: 800px;
+        }
+
+        .envelope-scene {
+            width: 280px;
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+            -webkit-transform-style: preserve-3d;
+            transform-style: preserve-3d;
+        }
+
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, #F8ECD8, #EDD9BE);
+            border-radius: 6px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 100%;
+            background:
+                linear-gradient(135deg, transparent 37%, rgba(0,0,0,0.03) 37%, rgba(0,0,0,0.03) 37.5%, transparent 37.5%),
+                linear-gradient(225deg, transparent 37%, rgba(0,0,0,0.03) 37%, rgba(0,0,0,0.03) 37.5%, transparent 37.5%);
+            pointer-events: none;
+        }
+
+        .envelope-body::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--heart-pink-1), var(--heart-purple-1), var(--heart-pink-1));
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 110px solid #E8D5BC;
+            -webkit-transform-origin: top center;
+            transform-origin: top center;
+            z-index: 3;
+            -webkit-transition: -webkit-transform 0.9s cubic-bezier(0.4,0,0.2,1);
+            transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
+            -webkit-filter: drop-shadow(0 2px 3px rgba(0,0,0,0.08));
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.08));
+        }
+
+        .envelope-scene.opened .envelope-flap {
+            -webkit-transform: rotateX(180deg);
+            transform: rotateX(180deg);
+        }
+
+        .envelope-seal {
+            position: absolute;
+            top: 60px; left: 50%;
+            -webkit-transform: translateX(-50%);
+            transform: translateX(-50%);
+            z-index: 4;
+            font-size: 2.2em;
+            -webkit-transition: opacity 0.4s ease;
+            transition: opacity 0.4s ease;
+        }
+
+        .envelope-scene.opened .envelope-seal { opacity: 0; }
+
+        .envelope-tap-hint {
+            position: absolute;
+            bottom: -35px; left: 50%;
+            -webkit-transform: translateX(-50%);
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8em;
+            white-space: nowrap;
+        }
+
+        /* ============== LETTER ============== */
+        #letter-overlay {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 20px 15px;
+            -webkit-align-items: flex-start;
+            align-items: flex-start;
+            padding-top: 50px;
+        }
+
+        #letter-content {
+            background: linear-gradient(175deg, #FFFBF3, #FFF5E6, #FFFBF3);
+            max-width: 400px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 35px 22px 30px;
+            box-shadow: 0 20px 70px rgba(0,0,0,0.35);
+            -webkit-transform: scale(0.8) translateY(60px);
+            transform: scale(0.8) translateY(60px);
+            opacity: 0;
+            -webkit-transition: -webkit-transform 0.9s cubic-bezier(0.175,0.885,0.32,1.275), opacity 0.7s ease;
+            transition: transform 0.9s cubic-bezier(0.175,0.885,0.32,1.275), opacity 0.7s ease;
+            position: relative;
+            border: 1px solid rgba(156,39,176,0.08);
+            margin: 0 auto 40px;
+        }
+
+        #letter-overlay.active #letter-content {
+            -webkit-transform: scale(1) translateY(0);
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        #letter-content::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--heart-purple-1), var(--heart-pink-1), var(--heart-purple-1));
+            border-radius: 16px 16px 0 0;
+        }
+
+        .letter-deco {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            opacity: 0.5;
+        }
+
+        .letter-greeting {
+            font-family: 'Great Vibes', cursive, Georgia, serif;
+            font-size: 2.4em;
+            color: var(--heart-purple-1);
+            text-align: center;
+            margin-bottom: 22px;
+            line-height: 1.2;
+        }
+
+        .letter-body p {
+            font-size: 0.92em;
+            line-height: 1.85;
+            margin-bottom: 14px;
+            color: #4A3728;
+            text-indent: 1.5em;
+        }
+
+        .letter-body p em {
+            font-style: italic;
+            color: var(--heart-purple-2);
+        }
+
+        .letter-question {
+            font-family: 'Great Vibes', cursive, Georgia, serif;
+            font-size: 1.55em;
+            color: var(--heart-pink-1);
+            text-align: center;
+            margin: 28px 0 10px;
+            line-height: 1.4;
+            -webkit-animation: questionGlow 2.5s ease-in-out infinite alternate;
+            animation: questionGlow 2.5s ease-in-out infinite alternate;
+        }
+
+        @-webkit-keyframes questionGlow {
+            0%   { text-shadow: 0 0 8px rgba(233,30,99,0.15); }
+            100% { text-shadow: 0 0 22px rgba(233,30,99,0.45), 0 0 45px rgba(156,39,176,0.15); }
+        }
+        @keyframes questionGlow {
+            0%   { text-shadow: 0 0 8px rgba(233,30,99,0.15); }
+            100% { text-shadow: 0 0 22px rgba(233,30,99,0.45), 0 0 45px rgba(156,39,176,0.15); }
+        }
+
+        .letter-emoji-line {
+            text-align: center;
+            font-size: 1.4em;
+            margin: 8px 0 18px;
+        }
+
+        .letter-buttons {
+            display: -webkit-flex;
+            display: flex;
+            -webkit-justify-content: center;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+            position: relative;
+            min-height: 100px;
+            -webkit-align-items: center;
+            align-items: center;
+        }
+
+        .btn-si, .btn-no {
+            padding: 13px 38px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-transition: -webkit-transform 0.3s cubic-bezier(0.175,0.885,0.32,1.275), box-shadow 0.2s ease;
+            transition: transform 0.3s cubic-bezier(0.175,0.885,0.32,1.275), box-shadow 0.2s ease;
+        }
+
+        .btn-si {
+            background: linear-gradient(135deg, var(--heart-purple-1), var(--heart-pink-1));
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(156,39,176,0.45);
+        }
+        .btn-si:active {
+            -webkit-transform: scale(0.94);
+            transform: scale(0.94);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #9E9E9E, #757575);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        #no-message {
+            display: block;
+            text-align: center;
+            margin-top: 8px;
+            font-size: 0.82em;
+            color: var(--heart-pink-1);
+            min-height: 1.2em;
+            font-weight: 600;
+        }
+
+        .letter-close {
+            position: absolute;
+            top: 10px; right: 14px;
+            background: none; border: none;
+            font-size: 1.6em;
+            color: #C5BFBA;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            padding: 5px;
+            line-height: 1;
+        }
+
+        /* ============== YES CELEBRATION ============== */
+        #yes-overlay { z-index: 200; }
+
+        #yes-message {
+            text-align: center;
+            -webkit-transform: scale(0);
+            transform: scale(0);
+            -webkit-transition: -webkit-transform 0.8s cubic-bezier(0.175,0.885,0.32,1.275);
+            transition: transform 0.8s cubic-bezier(0.175,0.885,0.32,1.275);
+        }
+        #yes-overlay.active #yes-message {
+            -webkit-transform: scale(1);
+            transform: scale(1);
+        }
+
+        .yes-big-heart {
+            font-size: 4.5em;
+            display: block;
+            -webkit-animation: heartBeat 1.2s ease-in-out infinite;
+            animation: heartBeat 1.2s ease-in-out infinite;
+        }
+
+        @-webkit-keyframes heartBeat {
+            0%, 100% { -webkit-transform: scale(1); }
+            14%      { -webkit-transform: scale(1.2); }
+            28%      { -webkit-transform: scale(1); }
+            42%      { -webkit-transform: scale(1.12); }
+        }
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            14%      { transform: scale(1.2); }
+            28%      { transform: scale(1); }
+            42%      { transform: scale(1.12); }
+        }
+
+        .yes-text {
+            font-family: 'Great Vibes', cursive, Georgia, serif;
+            font-size: 1.8em;
+            color: #fff;
+            margin-top: 18px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            line-height: 1.4;
+        }
+
+        /* Celebration falling hearts */
+        .celeb-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 199;
+            -webkit-animation: celebFall linear forwards;
+            animation: celebFall linear forwards;
+        }
+        @-webkit-keyframes celebFall {
+            0%   { -webkit-transform: translateY(-30px) rotate(0deg) scale(0); opacity: 1; }
+            8%   { -webkit-transform: translateY(0) rotate(30deg) scale(1); opacity: 1; }
+            100% { -webkit-transform: translateY(105vh) rotate(400deg) scale(0.4); opacity: 0; }
+        }
+        @keyframes celebFall {
+            0%   { transform: translateY(-30px) rotate(0deg) scale(0); opacity: 1; }
+            8%   { transform: translateY(0) rotate(30deg) scale(1); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(400deg) scale(0.4); opacity: 0; }
+        }
+
+        /* ============== GROUND ============== */
+        #ground {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            height: 65px;
+            background: linear-gradient(to top, #8D6E63 0%, #A1887F 35%, transparent 100%);
+            opacity: 0.18;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* ============== CORNER DECORATIONS ============== */
+        .corner-deco {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.06;
+            font-size: 4em;
+        }
+        .corner-deco.tl { top: 15px; left: 15px; }
+        .corner-deco.tr { top: 15px; right: 15px; -webkit-transform: scaleX(-1); transform: scaleX(-1); }
+        .corner-deco.bl { bottom: 70px; left: 15px; -webkit-transform: scaleY(-1); transform: scaleY(-1); }
+        .corner-deco.br { bottom: 70px; right: 15px; -webkit-transform: scale(-1,-1); transform: scale(-1,-1); }
+
+        /* ============== MOBILE / iPHONE OPTIMIZATION ============== */
+        @media (max-width: 430px) {
+            #counter-section { padding: 14px 8px 10px; }
+            .counter-unit { padding: 5px 8px; min-width: 60px; border-radius: 10px; }
+            .counter-value { font-size: 1.15em; }
+            .counter-label { font-size: 0.55em; }
+            #counter-title { font-size: 1.2em; margin-bottom: 6px; }
+            #envelope-btn { bottom: 18px; padding: 12px 26px; font-size: 0.9em; }
+            .letter-greeting { font-size: 2em; }
+            .letter-body p { font-size: 0.88em; line-height: 1.75; }
+            .letter-question { font-size: 1.35em; }
+            #letter-content { padding: 28px 18px 25px; border-radius: 14px; }
+            #phrase-heart-wrap { width: 220px; height: 200px; }
+            #phrase-text { font-size: 1.15em; }
+            .corner-deco { font-size: 2.5em; }
+        }
+
+        @media (max-height: 700px) {
+            #counter-section { padding: 10px 8px 6px; }
+            .counter-unit { padding: 4px 7px; min-width: 55px; }
+            .counter-value { font-size: 1em; }
+            #counter-title { font-size: 1.1em; }
+        }
+
+        /* iPhone SE / small phones */
+        @media (max-width: 375px) {
+            .counter-unit { min-width: 52px; padding: 4px 6px; }
+            .counter-value { font-size: 1em; }
+            #counter-display { gap: 4px; }
+            .letter-greeting { font-size: 1.8em; }
+            .letter-question { font-size: 1.2em; }
+            .btn-si, .btn-no { padding: 11px 28px; font-size: 1em; }
+        }
+
+        /* Safe area for iPhone notch */
+        @supports (padding-top: env(safe-area-inset-top)) {
+            #counter-section {
+                padding-top: calc(14px + env(safe-area-inset-top));
+            }
+            #envelope-btn {
+                bottom: calc(18px + env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DECORATIVE LAYERS -->
+    <div id="vignette"></div>
+    <div id="dot-pattern"></div>
+    <div class="corner-deco tl">🌿</div>
+    <div class="corner-deco tr">🌿</div>
+    <div class="corner-deco bl">🌿</div>
+    <div class="corner-deco br">🌿</div>
+
+    <!-- COUNTER -->
+    <div id="counter-section">
+        <div id="counter-title">Nuestro amor ha crecido durante...</div>
+        <div id="counter-display">
+            <div class="counter-unit">
+                <span class="counter-value" id="c-days">0</span>
+                <span class="counter-label">Días</span>
+            </div>
+            <div class="counter-unit">
+                <span class="counter-value" id="c-hours">0</span>
+                <span class="counter-label">Horas</span>
+            </div>
+            <div class="counter-unit">
+                <span class="counter-value" id="c-mins">0</span>
+                <span class="counter-label">Minutos</span>
+            </div>
+            <div class="counter-unit">
+                <span class="counter-value" id="c-secs">0</span>
+                <span class="counter-label">Segundos</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TREE -->
+    <div id="tree-container">
+        <canvas id="tree-canvas"></canvas>
+    </div>
+
+    <div id="ground"></div>
+
+    <!-- ENVELOPE BUTTON -->
+    <button id="envelope-btn">Haz click aquí 💌</button>
+
+    <!-- PHRASE OVERLAY (heart click) -->
+    <div class="overlay" id="phrase-overlay">
+        <div id="phrase-heart-wrap">
+            <svg viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="phraseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#9C27B0"/>
+                        <stop offset="100%" stop-color="#E91E63"/>
+                    </linearGradient>
+                </defs>
+                <path d="M130 220 C130 220 20 160 20 90 C20 40 65 20 100 45 C115 55 125 70 130 80 C135 70 145 55 160 45 C195 20 240 40 240 90 C240 160 130 220 130 220Z" fill="url(#phraseGrad)"/>
+            </svg>
+            <div id="phrase-text">Frase aquí</div>
+        </div>
+        <span class="overlay-tap-hint">Toca para cerrar</span>
+    </div>
+
+    <!-- ENVELOPE OVERLAY -->
+    <div class="overlay" id="envelope-overlay">
+        <div>
+            <div class="envelope-scene" id="envelope-scene">
+                <div class="envelope-body">
+                    <div style="position:absolute;top:50%;left:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);font-family:'Great Vibes',cursive;font-size:1.1em;color:#8D6E63;opacity:0.5;pointer-events:none;">Para ti</div>
+                </div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-seal">💜</div>
+                <div class="envelope-tap-hint">Toca el sobre para abrirlo</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LETTER OVERLAY -->
+    <div class="overlay" id="letter-overlay">
+        <div id="letter-content">
+            <button class="letter-close" id="letter-close-btn">&times;</button>
+            <div class="letter-deco">💜🌸💜</div>
+            <div class="letter-greeting">Hola, chulita</div>
+            <div class="letter-body">
+                <p>Hemos pasado por tanto que ya es difícil imaginarme un día en el que no estés conmigo.</p>
+                <p>Todos estos días que he pasado contigo han sido maravillosos y llenos de alegría, no tienes idea de lo mucho que te amo y lo seguiré haciendo cada día.</p>
+                <p><em>Los días grises cambian con tu voz, veo las luces color tornasol.</em></p>
+                <p><em>Prefiero tus labios a cualquier premio, prefiero tu boca a un número uno.</em></p>
+                <p><em>¿Cómo llegué a ser tu rey? Eso es un misterio.</em></p>
+                <p>Te quiero a mi ladito, y hoy que casi es 14 de febrero...</p>
+            </div>
+            <div class="letter-emoji-line">💕✨💕</div>
+            <div class="letter-question">¿Quieres ser mi valentín, labios de corazón?</div>
+            <div class="letter-emoji-line">💜🌹💜</div>
+            <div class="letter-buttons">
+                <button class="btn-si" id="btn-si">Sí 💜</button>
+                <button class="btn-no" id="btn-no">No</button>
+            </div>
+            <span id="no-message"></span>
+        </div>
+    </div>
+
+    <!-- YES CELEBRATION -->
+    <div class="overlay" id="yes-overlay">
+        <div id="yes-message">
+            <span class="yes-big-heart">💜</span>
+            <div class="yes-text">Me haces el omarcito<br>más feliz del mundo</div>
+        </div>
+    </div>
+
+<script>
+(function() {
+    'use strict';
+
+    /* =============================================
+       CONFIGURACIÓN - Edita las frases aquí
+       ============================================= */
+    // Frases románticas para los corazones del árbol
+    // (Cambia estas frases por las que tú quieras)
+    var frases = [
+        "Hermosotaaaa",
+        "Labios de corazón",
+        "Te amooo",
+        "Te amo muchooooo",
+        "Que guapotaaaa!",
+        "Me encantass",
+        "Me encanta verte sonreír",
+        "Me gusta mucho tu voz",
+        "Me encanta tu forma de ser",
+        "Me gustas mucho",
+        "Eres mi chulita",
+        "Estás muuuy bella",
+        "Omarcito y chulita",
+        "Me gusta abrazarte",
+        "Eres la mejor",
+        "Te gustó la carta?",
+        "Siempre contigo, mi amor",
+        "Oh no, te vayas nunca!",
+    ];
+
+    // Colores de los corazones (paleta cohesiva morado-rosa)
+    var heartColors = [
+        '#7B1FA2',  // morado profundo
+        '#9C27B0',  // morado medio
+        '#AB47BC',  // morado claro
+        '#BA68C8',  // lila
+        '#CE93D8',  // lila suave
+        '#E1BEE7',  // lavanda pálido
+        '#C2185B',  // rosa intenso
+        '#E91E63',  // rosa medio
+        '#EC407A',  // rosa brillante
+        '#F06292',  // rosa suave
+        '#F48FB1',  // rosa claro
+        '#F8BBD0'   // rosa pálido
+    ];
+
+    // Mensajes del botón "No"
+    var noMessages = [
+        "¿Segura? 🥺",
+        "Mejor sí 💜",
+        "Piénsalo otra vez...",
+        "¿En serio? 😢",
+        "Esa no es opción válida 🙅",
+        "Inténtalo de nuevo 💕",
+        "Error 404: No aceptado 💔",
+        "Mi corazón dice que sí 💜",
+        "¿Me vas a romper el corazón? 🥺",
+        "Ándale, di que sí 💜✨"
+    ];
+
+    // Fecha de inicio del contador
+    var START_DATE = new Date(2022, 1, 13, 18, 22, 0); // 13 Feb 2022, 6:22 PM
+
+    // Duración de la animación de avance rápido (ms)
+    var FAST_FORWARD_MS = 12000;
+
+    // Escala inicial y final del árbol
+    var TREE_SCALE_START = 0.08;
+    var TREE_SCALE_END = 1.0;
+
+    /* =============================================
+       VARIABLES GLOBALES
+       ============================================= */
+    var canvas = document.getElementById('tree-canvas');
+    var ctx = canvas.getContext('2d');
+    var treeContainer = document.getElementById('tree-container');
+    var dpr = window.devicePixelRatio || 1;
+    var W, H;
+    var allBranches = [];
+    var heartPositions = [];
+    var heartElements = [];
+    var animStartTime = null;
+    var treeFullyGrown = false;
+    var noClickIndex = 0;
+
+    /* =============================================
+       UTILIDADES
+       ============================================= */
+    function rand(min, max) { return min + Math.random() * (max - min); }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function formatNum(n) {
+        return String(Math.floor(n));
+    }
+
+    /* =============================================
+       CANVAS SETUP
+       ============================================= */
+    function resizeCanvas() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    /* =============================================
+       TREE GENERATION - Copa llena de corazones
+       ============================================= */
+    function computeTree() {
+        allBranches = [];
+        heartPositions = [];
+        var canopyPoints = []; // All branch endpoints depth>=3 for fill calc
+
+        var startX = W / 2;
+        var startY = H - 50;
+        // Scale trunk to viewport: taller on big screens, proportional on phones
+        var trunkLen = Math.min(H * 0.26, W * 0.45, 200);
+        var maxDepth = (W < 400) ? 9 : 10;
+        treeMaxDepth = maxDepth; // Store for color calculations
+
+        function branch(x1, y1, length, angle, depth) {
+            if (depth > maxDepth || length < 3) return;
+
+            var x2 = x1 + length * Math.sin(angle);
+            var y2 = y1 - length * Math.cos(angle);
+
+            var cpx = (x1 + x2) / 2 + (Math.random() - 0.5) * length * 0.25;
+            var cpy = (y1 + y2) / 2 + (Math.random() - 0.5) * length * 0.18;
+
+            // Exponential width: trunk is very thick, branches taper dramatically
+            var lvl = maxDepth - depth;
+            var lineW = Math.max(1.5, Math.pow(lvl, 1.75) * 1);
+
+            allBranches.push({
+                x1: x1, y1: y1, x2: x2, y2: y2,
+                cpx: cpx, cpy: cpy,
+                depth: depth, width: lineW
+            });
+
+            // Track all canopy points for fill hearts later
+            if (depth >= 3) {
+                canopyPoints.push({ x: x2, y: y2 });
+                // Also track midpoints of branches for denser fill data
+                canopyPoints.push({ x: (x1 + x2) / 2, y: (y1 + y2) / 2 });
+            }
+
+            // === HEARTS distributed through canopy (~50% density) ===
+            // Depth 5: rare large hearts at inner canopy
+            if (depth === 5 && Math.random() < 0.08) {
+                heartPositions.push({ x: x2, y: y2, depth: depth });
+            }
+            // Depth 6-7: hearts along mid-branches
+            if (depth >= 6 && depth <= 7 && Math.random() < 0.18) {
+                heartPositions.push({ x: x2, y: y2, depth: depth });
+            }
+            // Depth 8+: half of branch tips get hearts
+            if (depth >= maxDepth - 2 && Math.random() < 0.50) {
+                heartPositions.push({ x: x2, y: y2, depth: depth });
+            }
+
+            if (depth >= maxDepth) return;
+
+            // Light pruning at very deep levels
+            if (depth > 8 && Math.random() < 0.1) {
+                return;
+            }
+
+            var shrink = 0.63 + Math.random() * 0.12;
+            var angleSpread = 0.25 + Math.random() * 0.25;
+
+            branch(x2, y2, length * shrink, angle + angleSpread, depth + 1);
+            branch(x2, y2, length * shrink, angle - angleSpread, depth + 1);
+
+            // Third branch for fuller canopy
+            if (depth > 1 && depth < 7 && Math.random() < 0.35) {
+                var thirdAngle = angle + (Math.random() - 0.5) * 0.5;
+                branch(x2, y2, length * shrink * 0.75, thirdAngle, depth + 1);
+            }
+
+            // Extra twig
+            if (depth > 4 && Math.random() < 0.2) {
+                var twigAngle = angle + (Math.random() - 0.5) * 0.8;
+                branch(x2, y2, length * 0.4, twigAngle, depth + 2);
+            }
+        }
+
+        branch(startX, startY, trunkLen, 0, 0);
+
+        // === FILL HEARTS: scatter extra hearts throughout the canopy ===
+        // Calculate bounding box of canopy
+        if (canopyPoints.length > 0) {
+            var minCX = canopyPoints[0].x, maxCX = canopyPoints[0].x;
+            var minCY = canopyPoints[0].y, maxCY = canopyPoints[0].y;
+            for (var c = 1; c < canopyPoints.length; c++) {
+                if (canopyPoints[c].x < minCX) minCX = canopyPoints[c].x;
+                if (canopyPoints[c].x > maxCX) maxCX = canopyPoints[c].x;
+                if (canopyPoints[c].y < minCY) minCY = canopyPoints[c].y;
+                if (canopyPoints[c].y > maxCY) maxCY = canopyPoints[c].y;
+            }
+
+            // Add padding
+            var padX = (maxCX - minCX) * 0.05;
+            var padY = (maxCY - minCY) * 0.05;
+            minCX += padX; maxCX -= padX;
+            minCY += padY; maxCY -= padY;
+
+            // Scatter fill hearts to cover sparse spots
+            var fillCount = 12;
+            for (var f = 0; f < fillCount; f++) {
+                // Pick a random canopy point and add slight offset
+                var basePoint = canopyPoints[Math.floor(Math.random() * canopyPoints.length)];
+                var fx = basePoint.x + (Math.random() - 0.5) * 40;
+                var fy = basePoint.y + (Math.random() - 0.5) * 30;
+
+                // Keep within canopy bounds
+                fx = Math.max(minCX, Math.min(maxCX, fx));
+                fy = Math.max(minCY, Math.min(maxCY, fy));
+
+                heartPositions.push({ x: fx, y: fy, depth: 7, fill: true });
+            }
+        }
+
+        // Sort branches by depth
+        allBranches.sort(function(a, b) { return a.depth - b.depth; });
+
+        // Sort hearts by depth so inner canopy appears first, then outer
+        heartPositions.sort(function(a, b) {
+            return a.depth - b.depth + (Math.random() - 0.5) * 1.5;
+        });
+    }
+
+    /* =============================================
+       DRAW BRANCH ON CANVAS - Tapered + textured
+       ============================================= */
+    var treeMaxDepth = 10; // Updated by computeTree
+
+    function getBranchColor(depth, shade) {
+        var maxD = treeMaxDepth;
+        var t = depth / maxD;
+        var s = shade || 0; // -1 darker, 0 normal, 1 lighter
+        var r = Math.round(55 + t * (110 - 55) + s * 12);
+        var g = Math.round(33 + t * (75 - 33) + s * 8);
+        var b = Math.round(28 + t * (62 - 28) + s * 6);
+        return 'rgb(' + Math.min(255,Math.max(0,r)) + ',' + Math.min(255,Math.max(0,g)) + ',' + Math.min(255,Math.max(0,b)) + ')';
+    }
+
+    function drawBranch(br) {
+        // Main branch stroke
+        ctx.beginPath();
+        ctx.moveTo(br.x1, br.y1);
+        ctx.quadraticCurveTo(br.cpx, br.cpy, br.x2, br.y2);
+        ctx.lineWidth = br.width;
+        ctx.strokeStyle = getBranchColor(br.depth, 0);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        // For thick branches (depth 0-3), add depth/shading for 3D look
+        if (br.depth <= 3 && br.width > 6) {
+            // Darker edge on one side
+            ctx.beginPath();
+            ctx.moveTo(br.x1, br.y1);
+            ctx.quadraticCurveTo(br.cpx, br.cpy, br.x2, br.y2);
+            ctx.lineWidth = br.width * 0.7;
+            ctx.strokeStyle = getBranchColor(br.depth, -1);
+            ctx.stroke();
+
+            // Lighter highlight center
+            ctx.beginPath();
+            ctx.moveTo(br.x1, br.y1);
+            ctx.quadraticCurveTo(br.cpx, br.cpy, br.x2, br.y2);
+            ctx.lineWidth = br.width * 0.3;
+            ctx.strokeStyle = getBranchColor(br.depth, 1);
+            ctx.stroke();
+        }
+
+        // Bark texture lines on trunk and thick branches
+        if (br.depth <= 1 && br.width > 15) {
+            ctx.save();
+            ctx.globalAlpha = 0.12;
+            ctx.strokeStyle = '#3E2723';
+            ctx.lineWidth = 0.7;
+            var steps = Math.floor(br.width / 5);
+            for (var k = 0; k < steps; k++) {
+                var offset = (k - steps / 2) * 4 + (Math.random() - 0.5) * 2;
+                var dx = offset * Math.cos(Math.atan2(br.y2 - br.y1, br.x2 - br.x1) + Math.PI / 2);
+                var dy = offset * Math.sin(Math.atan2(br.y2 - br.y1, br.x2 - br.x1) + Math.PI / 2);
+                ctx.beginPath();
+                ctx.moveTo(br.x1 + dx, br.y1 + dy);
+                ctx.lineTo(br.x2 + dx * 0.6, br.y2 + dy * 0.6);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+    }
+
+    // Draw root flare at base of trunk
+    function drawRoots(startX, startY) {
+        ctx.save();
+        var rootColor = getBranchColor(0, 0);
+        var rootColorDk = getBranchColor(0, -1);
+
+        // Main root mound - wide base
+        ctx.beginPath();
+        ctx.moveTo(startX - 35, startY + 5);
+        ctx.quadraticCurveTo(startX - 20, startY - 12, startX, startY - 8);
+        ctx.quadraticCurveTo(startX + 20, startY - 12, startX + 35, startY + 5);
+        ctx.quadraticCurveTo(startX + 15, startY + 2, startX, startY + 3);
+        ctx.quadraticCurveTo(startX - 15, startY + 2, startX - 35, startY + 5);
+        ctx.fillStyle = rootColor;
+        ctx.fill();
+
+        // Root lines spreading out
+        ctx.strokeStyle = rootColorDk;
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+
+        // Left root
+        ctx.beginPath();
+        ctx.moveTo(startX - 8, startY);
+        ctx.quadraticCurveTo(startX - 30, startY + 2, startX - 48, startY + 10);
+        ctx.stroke();
+
+        // Right root
+        ctx.beginPath();
+        ctx.moveTo(startX + 8, startY);
+        ctx.quadraticCurveTo(startX + 30, startY + 2, startX + 48, startY + 10);
+        ctx.stroke();
+
+        // Thin secondary roots
+        ctx.lineWidth = 2.5;
+        ctx.globalAlpha = 0.7;
+
+        ctx.beginPath();
+        ctx.moveTo(startX - 20, startY + 3);
+        ctx.quadraticCurveTo(startX - 42, startY + 8, startX - 58, startY + 18);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(startX + 20, startY + 3);
+        ctx.quadraticCurveTo(startX + 42, startY + 8, startX + 58, startY + 18);
+        ctx.stroke();
+
+        // Center small root
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY + 3);
+        ctx.quadraticCurveTo(startX + 5, startY + 10, startX + 3, startY + 20);
+        ctx.stroke();
+
+        ctx.restore();
+    }
+
+    /* =============================================
+       CREATE HEART ELEMENT
+       ============================================= */
+    function createHeartSVG(size, color) {
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('viewBox', '0 0 24 24');
+        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+        path.setAttribute('fill', color);
+        svg.appendChild(path);
+        return svg;
+    }
+
+    function spawnHeart(pos, index) {
+        // Varied sizes: inner canopy bigger, tips smaller, fill smallest
+        var isMobile = W < 430;
+        var size;
+        if (pos.fill) {
+            size = Math.round(rand(isMobile ? 14 : 16, isMobile ? 22 : 26));
+        } else if (pos.depth <= 5) {
+            size = Math.round(rand(isMobile ? 22 : 28, isMobile ? 32 : 38));
+        } else if (pos.depth <= 7) {
+            size = Math.round(rand(isMobile ? 18 : 22, isMobile ? 28 : 32));
+        } else {
+            size = Math.round(rand(isMobile ? 15 : 18, isMobile ? 24 : 28));
+        }
+        var color = pick(heartColors);
+        var el = document.createElement('div');
+        el.className = 'tree-heart';
+        el.style.left = (pos.x - size / 2) + 'px';
+        el.style.top = (pos.y - size / 2) + 'px';
+        el.style.webkitAnimationDuration = rand(2.5, 4.5).toFixed(1) + 's';
+        el.style.animationDuration = rand(2.5, 4.5).toFixed(1) + 's';
+        el.style.webkitAnimationDelay = rand(0, 2).toFixed(1) + 's';
+        el.style.animationDelay = rand(0, 2).toFixed(1) + 's';
+        el.appendChild(createHeartSVG(size, color));
+
+        el.addEventListener('click', function(e) {
+            e.stopPropagation();
+            showPhrase();
+        });
+
+        treeContainer.appendChild(el);
+        heartElements.push(el);
+
+        setTimeout(function() {
+            el.classList.add('visible');
+        }, 50);
+    }
+
+    /* =============================================
+       COUNTER LOGIC
+       ============================================= */
+    function updateCounterDisplay(elapsedMs) {
+        var totalSecs = Math.floor(elapsedMs / 1000);
+        var days = Math.floor(totalSecs / 86400);
+        var hours = Math.floor((totalSecs % 86400) / 3600);
+        var mins = Math.floor((totalSecs % 3600) / 60);
+        var secs = totalSecs % 60;
+
+        document.getElementById('c-days').textContent = formatNum(days);
+        document.getElementById('c-hours').textContent = formatNum(hours);
+        document.getElementById('c-mins').textContent = formatNum(mins);
+        document.getElementById('c-secs').textContent = formatNum(secs);
+    }
+
+    function startRealTimeCounter() {
+        setInterval(function() {
+            var now = new Date();
+            updateCounterDisplay(now - START_DATE);
+        }, 1000);
+    }
+
+    /* =============================================
+       SET TREE SCALE
+       ============================================= */
+    function setTreeScale(scale) {
+        treeContainer.style.webkitTransform = 'scale(' + scale + ')';
+        treeContainer.style.transform = 'scale(' + scale + ')';
+    }
+
+    /* =============================================
+       MAIN ANIMATION LOOP
+       ============================================= */
+    var lastBranchIndex = 0;
+    var lastHeartIndex = 0;
+    var rootsDrawn = false;
+
+    function mainAnimation(timestamp) {
+        if (!animStartTime) animStartTime = timestamp;
+        var elapsed = timestamp - animStartTime;
+        var progress = Math.min(elapsed / FAST_FORWARD_MS, 1);
+        var eased = easeInOutCubic(progress);
+
+        // Update counter fast-forward
+        var now = new Date();
+        var totalElapsed = now.getTime() - START_DATE.getTime();
+        updateCounterDisplay(totalElapsed * eased);
+
+        // Scale tree from small to full size
+        var currentScale = TREE_SCALE_START + eased * (TREE_SCALE_END - TREE_SCALE_START);
+        setTreeScale(currentScale);
+
+        // Draw roots when first branch appears
+        if (!rootsDrawn && eased > 0.02) {
+            drawRoots(W / 2, H - 50);
+            rootsDrawn = true;
+        }
+
+        // Draw tree branches progressively
+        var targetBranch = Math.floor(eased * allBranches.length);
+        for (var i = lastBranchIndex; i < targetBranch; i++) {
+            drawBranch(allBranches[i]);
+        }
+        lastBranchIndex = targetBranch;
+
+        // Show hearts progressively (start appearing at 15% progress)
+        var heartProgress = Math.max(0, (eased - 0.15) / 0.85);
+        var targetHeart = Math.floor(heartProgress * heartPositions.length);
+        for (var j = lastHeartIndex; j < targetHeart; j++) {
+            spawnHeart(heartPositions[j], j);
+        }
+        lastHeartIndex = targetHeart;
+
+        if (progress < 1) {
+            requestAnimationFrame(mainAnimation);
+        } else {
+            // Draw remaining
+            for (var k = lastBranchIndex; k < allBranches.length; k++) {
+                drawBranch(allBranches[k]);
+            }
+            for (var l = lastHeartIndex; l < heartPositions.length; l++) {
+                spawnHeart(heartPositions[l], l);
+            }
+            setTreeScale(TREE_SCALE_END);
+
+            treeFullyGrown = true;
+            onTreeComplete();
+        }
+    }
+
+    function onTreeComplete() {
+        // Clear safety fallback timer
+        if (window._safetyTimer) clearTimeout(window._safetyTimer);
+        // Start wind
+        setTimeout(function() {
+            treeContainer.classList.add('wind-active');
+            heartElements.forEach(function(el) {
+                el.classList.add('wind');
+            });
+        }, 600);
+
+        // Show envelope button
+        setTimeout(function() {
+            document.getElementById('envelope-btn').classList.add('visible');
+        }, 1500);
+
+        // Start real-time counter
+        startRealTimeCounter();
+
+        // Draw carved heart on trunk
+        drawCarvedHeart();
+    }
+
+    /* =============================================
+       CARVED HEART WITH ARROW ON TRUNK
+       ============================================= */
+    function drawCarvedHeart() {
+        var cx = W / 2;
+        var cy = H - 50 - (H * 0.15);
+        var s = 20; // Heart size - fits inside trunk
+
+        ctx.save();
+
+        // -- Carved heart outline (symmetric, centered) --
+        ctx.globalAlpha = 0.5;
+        ctx.strokeStyle = '#D7CCC8';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + s);
+        ctx.bezierCurveTo(cx, cy + s * 0.6, cx - s, cy, cx - s * 0.55, cy - s * 0.5);
+        ctx.bezierCurveTo(cx - s * 0.15, cy - s * 0.95, cx, cy - s * 0.6, cx, cy - s * 0.3);
+        ctx.bezierCurveTo(cx, cy - s * 0.6, cx + s * 0.15, cy - s * 0.95, cx + s * 0.55, cy - s * 0.5);
+        ctx.bezierCurveTo(cx + s, cy, cx, cy + s * 0.6, cx, cy + s);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Inner shadow for carved look
+        ctx.globalAlpha = 0.12;
+        ctx.strokeStyle = '#BCAAA4';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        // -- Arrow through the heart --
+        ctx.globalAlpha = 0.5;
+        ctx.strokeStyle = '#D7CCC8';
+        ctx.lineWidth = 1.5;
+
+        var arrowStartX = cx - s * 1.1;
+        var arrowStartY = cy + s * 0.15;
+        var arrowEndX = cx + s * 1.1;
+        var arrowEndY = cy - s * 0.5;
+        var arrowAngle = Math.atan2(arrowEndY - arrowStartY, arrowEndX - arrowStartX);
+
+        // Shaft
+        ctx.beginPath();
+        ctx.moveTo(arrowStartX, arrowStartY);
+        ctx.lineTo(arrowEndX, arrowEndY);
+        ctx.stroke();
+
+        // Arrowhead
+        var hl = 7;
+        ctx.beginPath();
+        ctx.moveTo(arrowEndX, arrowEndY);
+        ctx.lineTo(arrowEndX - hl * Math.cos(arrowAngle - 0.5), arrowEndY - hl * Math.sin(arrowAngle - 0.5));
+        ctx.moveTo(arrowEndX, arrowEndY);
+        ctx.lineTo(arrowEndX - hl * Math.cos(arrowAngle + 0.5), arrowEndY - hl * Math.sin(arrowAngle + 0.5));
+        ctx.stroke();
+
+        // Tail feathers
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(arrowStartX + 4 * Math.cos(arrowAngle + 0.8), arrowStartY + 4 * Math.sin(arrowAngle + 0.8));
+        ctx.lineTo(arrowStartX, arrowStartY);
+        ctx.lineTo(arrowStartX + 4 * Math.cos(arrowAngle - 0.8), arrowStartY + 4 * Math.sin(arrowAngle - 0.8));
+        ctx.stroke();
+
+        // -- Initials "L ♥ O" inside the heart --
+        ctx.globalAlpha = 0.55;
+        ctx.fillStyle = '#D7CCC8';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = 'italic bold 12px Georgia, serif';
+        ctx.fillText('L', cx - 8, cy + s * 0.05);
+        ctx.font = '8px Georgia, serif';
+        ctx.fillText('♥', cx, cy + s * 0.05);
+        ctx.font = 'italic bold 12px Georgia, serif';
+        ctx.fillText('O', cx + 8, cy + s * 0.05);
+
+        // -- Date "13-02-2022" below the heart --
+        ctx.globalAlpha = 0.4;
+        ctx.fillStyle = '#D7CCC8';
+        ctx.font = 'italic 9px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText('13-02-2022', cx, cy + s + 5);
+
+        ctx.restore();
+    }
+
+    /* =============================================
+       PHRASE OVERLAY
+       ============================================= */
+    var phraseOverlay = document.getElementById('phrase-overlay');
+    var phraseText = document.getElementById('phrase-text');
+    var usedPhrases = [];
+
+    function showPhrase() {
+        var available = frases.filter(function(f) { return usedPhrases.indexOf(f) === -1; });
+        if (available.length === 0) { usedPhrases = []; available = frases.slice(); }
+        var phrase = pick(available);
+        usedPhrases.push(phrase);
+
+        phraseText.textContent = phrase;
+        phraseOverlay.classList.add('active');
+    }
+
+    phraseOverlay.addEventListener('click', function() {
+        phraseOverlay.classList.remove('active');
+    });
+
+    /* =============================================
+       ENVELOPE / LETTER
+       ============================================= */
+    var envelopeBtn = document.getElementById('envelope-btn');
+    var envelopeOverlay = document.getElementById('envelope-overlay');
+    var envelopeScene = document.getElementById('envelope-scene');
+    var letterOverlay = document.getElementById('letter-overlay');
+    var letterCloseBtn = document.getElementById('letter-close-btn');
+
+    envelopeBtn.addEventListener('click', function() {
+        envelopeOverlay.classList.add('active');
+        envelopeScene.classList.remove('opened');
+    });
+
+    envelopeScene.addEventListener('click', function() {
+        if (!envelopeScene.classList.contains('opened')) {
+            envelopeScene.classList.add('opened');
+            setTimeout(function() {
+                envelopeOverlay.classList.remove('active');
+                setTimeout(function() {
+                    letterOverlay.classList.add('active');
+                }, 300);
+            }, 1000);
+        }
+    });
+
+    envelopeOverlay.addEventListener('click', function(e) {
+        if (e.target === envelopeOverlay) {
+            envelopeOverlay.classList.remove('active');
+        }
+    });
+
+    letterCloseBtn.addEventListener('click', function() {
+        letterOverlay.classList.remove('active');
+    });
+
+    /* =============================================
+       YES / NO BUTTONS
+       ============================================= */
+    var btnSi = document.getElementById('btn-si');
+    var btnNo = document.getElementById('btn-no');
+    var noMsg = document.getElementById('no-message');
+    var yesOverlay = document.getElementById('yes-overlay');
+
+    btnSi.addEventListener('click', function() {
+        letterOverlay.classList.remove('active');
+        setTimeout(function() {
+            yesOverlay.classList.add('active');
+            spawnCelebration();
+        }, 400);
+    });
+
+    // No button: moves around using translate, NEVER disappears
+    btnNo.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        // Show funny message
+        noMsg.textContent = noMessages[noClickIndex % noMessages.length];
+        noClickIndex++;
+
+        // Move button with transform (stays in flow, never disappears)
+        var rx = Math.floor(rand(-90, 90));
+        var ry = Math.floor(rand(-35, 35));
+        btnNo.style.webkitTransform = 'translate(' + rx + 'px, ' + ry + 'px)';
+        btnNo.style.transform = 'translate(' + rx + 'px, ' + ry + 'px)';
+        btnNo.style.webkitTransition = '-webkit-transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275)';
+        btnNo.style.transition = 'transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275)';
+    });
+
+    yesOverlay.addEventListener('click', function() {
+        yesOverlay.classList.remove('active');
+    });
+
+    /* =============================================
+       CELEBRATION HEARTS
+       ============================================= */
+    function spawnCelebration() {
+        var hearts = ['💜', '💕', '💗', '💖', '🌸', '✨', '💐', '🦋'];
+        for (var i = 0; i < 50; i++) {
+            (function(idx) {
+                setTimeout(function() {
+                    var el = document.createElement('div');
+                    el.className = 'celeb-heart';
+                    el.textContent = hearts[idx % hearts.length];
+                    el.style.left = rand(3, 97) + 'vw';
+                    el.style.fontSize = rand(16, 36) + 'px';
+                    var dur = rand(2.5, 5.5) + 's';
+                    el.style.webkitAnimationDuration = dur;
+                    el.style.animationDuration = dur;
+                    document.body.appendChild(el);
+                    setTimeout(function() {
+                        if (el.parentNode) el.parentNode.removeChild(el);
+                    }, 6000);
+                }, idx * 100);
+            })(i);
+        }
+    }
+
+    /* =============================================
+       BACKGROUND EFFECTS
+       ============================================= */
+    function createBgHearts() {
+        var emojis = ['💜', '💕', '💗', '🌸', '💖', '🌷'];
+        for (var i = 0; i < 15; i++) {
+            var el = document.createElement('div');
+            el.className = 'bg-heart';
+            el.textContent = pick(emojis);
+            el.style.left = rand(3, 97) + 'vw';
+            el.style.fontSize = rand(12, 30) + 'px';
+            var bgDur = rand(10, 22) + 's';
+            var bgDel = rand(0, 18) + 's';
+            el.style.webkitAnimationDuration = bgDur;
+            el.style.animationDuration = bgDur;
+            el.style.webkitAnimationDelay = bgDel;
+            el.style.animationDelay = bgDel;
+            document.body.appendChild(el);
+        }
+    }
+
+    function createSparkles() {
+        var sparkleColors = [
+            'rgba(255,255,255,0.8)',
+            'rgba(206,147,216,0.6)',
+            'rgba(244,143,177,0.6)',
+            'rgba(186,104,200,0.5)',
+            'rgba(240,98,146,0.5)'
+        ];
+        for (var i = 0; i < 25; i++) {
+            var el = document.createElement('div');
+            el.className = 'sparkle';
+            el.style.left = rand(3, 97) + 'vw';
+            el.style.top = rand(5, 90) + 'vh';
+            var size = rand(2, 6) + 'px';
+            el.style.width = size;
+            el.style.height = size;
+            el.style.background = pick(sparkleColors);
+            var sDur = rand(1.5, 4.5) + 's';
+            var sDel = rand(0, 8) + 's';
+            el.style.webkitAnimationDuration = sDur;
+            el.style.animationDuration = sDur;
+            el.style.webkitAnimationDelay = sDel;
+            el.style.animationDelay = sDel;
+            document.body.appendChild(el);
+        }
+    }
+
+    function createPetals() {
+        var petalEmojis = ['🌸', '🩷', '💮', '✿'];
+        // Use simple text for broadest compatibility
+        var petalChars = ['✿', '❀', '✾', '✽'];
+        for (var i = 0; i < 8; i++) {
+            var el = document.createElement('div');
+            el.className = 'petal';
+            el.textContent = pick(petalChars);
+            el.style.left = rand(5, 95) + 'vw';
+            el.style.fontSize = rand(10, 20) + 'px';
+            el.style.color = pick(['#CE93D8', '#F48FB1', '#BA68C8', '#F06292', '#E1BEE7']);
+            var pDur = rand(15, 30) + 's';
+            var pDel = rand(0, 20) + 's';
+            el.style.webkitAnimationDuration = pDur;
+            el.style.animationDuration = pDur;
+            el.style.webkitAnimationDelay = pDel;
+            el.style.animationDelay = pDel;
+            document.body.appendChild(el);
+        }
+    }
+
+    /* =============================================
+       INITIALIZATION - Robust for iOS Safari
+       ============================================= */
+    var hasInitialized = false;
+
+    function forceShowEverything() {
+        // Nuclear fallback: make everything visible without animation
+        document.body.classList.remove('js-ready');
+        document.getElementById('counter-title').classList.add('visible');
+        document.getElementById('counter-display').classList.add('visible');
+        document.getElementById('envelope-btn').classList.add('visible');
+        setTreeScale(1);
+
+        // Draw the full tree instantly if not yet drawn
+        try {
+            if (allBranches.length === 0) {
+                resizeCanvas();
+                computeTree();
+            }
+            drawRoots(W / 2, H - 50);
+            for (var i = 0; i < allBranches.length; i++) {
+                drawBranch(allBranches[i]);
+            }
+            for (var j = 0; j < heartPositions.length; j++) {
+                if (j >= heartElements.length) {
+                    spawnHeart(heartPositions[j], j);
+                }
+            }
+            // Make all hearts visible
+            heartElements.forEach(function(el) {
+                el.classList.add('visible');
+            });
+            drawCarvedHeart();
+        } catch(e) {}
+
+        // Start real-time counter
+        try { startRealTimeCounter(); } catch(e) {}
+    }
+
+    function init() {
+        if (hasInitialized) return;
+        hasInitialized = true;
+
+        // Mark body as JS-capable so CSS hides elements for animation
+        document.body.classList.add('js-ready');
+
+        // Safety net: if animation doesn't complete in 20s, force show everything
+        var safetyTimer = setTimeout(forceShowEverything, 20000);
+
+        try {
+            resizeCanvas();
+            computeTree();
+
+            // Set initial tree scale (tiny)
+            setTreeScale(TREE_SCALE_START);
+
+            // Create background decorations
+            createBgHearts();
+            createSparkles();
+            createPetals();
+
+            // Fade in counter
+            setTimeout(function() {
+                document.getElementById('counter-title').classList.add('visible');
+            }, 300);
+            setTimeout(function() {
+                document.getElementById('counter-display').classList.add('visible');
+            }, 800);
+
+            // Start main animation after a brief delay
+            setTimeout(function() {
+                requestAnimationFrame(mainAnimation);
+            }, 1500);
+
+            // Store safety timer reference so onTreeComplete can clear it
+            window._safetyTimer = safetyTimer;
+        } catch (e) {
+            clearTimeout(safetyTimer);
+            forceShowEverything();
+        }
+    }
+
+    // Handle resize
+    window.addEventListener('resize', function() {
+        // Minimal handling - the tree is already drawn
+    });
+
+    // ROBUST INITIALIZATION: multiple strategies to ensure init() runs
+    // Strategy 1: DOMContentLoaded (fastest)
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        // DOM already loaded
+        setTimeout(init, 50);
+    }
+    // Strategy 2: window load (fallback)
+    window.addEventListener('load', function() { setTimeout(init, 100); });
+    // Strategy 3: absolute timeout safety net (last resort)
+    setTimeout(init, 3000);
+
+})();
+</script>
+</body>
+</html>
