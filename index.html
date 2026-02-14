@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <style>
+    <style> 
         /* ============================================
            CONFIGURABLE COLORS - Cambia los colores aquí
            ============================================ */
@@ -819,6 +819,11 @@
     </style>
 </head>
 <body>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="cancion1.mp3" type="audio/mpeg">
+    </audio>
 
     <!-- DECORATIVE LAYERS -->
     <div id="vignette"></div>
@@ -1812,6 +1817,19 @@
     window.addEventListener('resize', function() {
         // Minimal handling - the tree is already drawn
     });
+
+    // BACKGROUND MUSIC: play on first user interaction
+    var bgMusic = document.getElementById('bg-music');
+    bgMusic.volume = 0.3;
+    var musicStarted = false;
+    function tryPlayMusic() {
+        if (musicStarted) return;
+        bgMusic.play().then(function() {
+            musicStarted = true;
+        }).catch(function() {});
+    }
+    document.addEventListener('click', tryPlayMusic);
+    document.addEventListener('touchstart', tryPlayMusic);
 
     // ROBUST INITIALIZATION: multiple strategies to ensure init() runs
     // Strategy 1: DOMContentLoaded (fastest)
